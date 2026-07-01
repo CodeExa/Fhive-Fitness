@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fhive Fitness | The Fitness Hive — Nagpur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0b09;
+    --panel: #131410;
+    --panel-2: #191b15;
+    --green: #4fe35a;
+    --green-dim: #2a5c30;
+    --ink: #eeeee6;
+    --ink-soft: #b9baaf;
+    --ink-mute: #7c7d73;
+    --line: rgba(238,238,230,0.09);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:1.02;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-size:12.5px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--green);
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:14px;height:14px;
+    background:var(--green);
+    clip-path:polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 30px;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    border-radius:2px;
+    transition:transform .25s ease, background .25s ease, color .25s ease;
+    cursor:pointer;
+    border:1px solid var(--green);
+  }
+  .btn-solid{background:var(--green);color:#08170a;}
+  .btn-solid:hover{transform:translateY(-2px);background:#6bf074;}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px);}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:22px 0;
+    background:rgba(10,11,9,0);
+    transition:background .3s ease, padding .3s ease, border-color .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  nav.scrolled{background:rgba(10,11,9,0.92);backdrop-filter:blur(10px);padding:14px 0;border-color:var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:0.02em;text-transform:uppercase;}
+  .logo span{color:var(--green);}
+  .logo-mark{display:flex;align-items:center;gap:12px;}
+  .logo-mark img{height:30px;width:auto;background:#fff;padding:5px 9px;border-radius:2px;}
+  footer .logo-mark img{height:38px;padding:7px 12px;}
+  .navlinks{display:flex;gap:34px;font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;}
+  .navlinks a{color:var(--ink-soft);position:relative;padding-bottom:4px;transition:color .2s;}
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--green);transition:width .25s ease;}
+  .navlinks a:hover::after{width:100%;}
+  .navcta{font-size:12px;padding:11px 20px;}
+  @media (max-width:840px){.navlinks{display:none;}}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-end;
+    background:#000;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:url('images/storefront-night.png') center 30%/cover no-repeat;
+  }
+  .hero-scrim{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(8,9,7,0.55) 0%, rgba(8,9,7,0.35) 35%, rgba(8,9,7,0.85) 78%, #0a0b09 100%);
+  }
+  .hero-content{position:relative;z-index:2;width:100%;padding-bottom:88px;}
+  .hero h1{
+    font-size:clamp(52px, 9vw, 118px);
+    color:var(--ink);
+    margin:14px 0 22px;
+  }
+  .hero h1 em{font-style:normal;color:var(--green);}
+  .hero-sub{
+    max-width:520px;
+    color:var(--ink-soft);
+    font-size:17px;
+    margin-bottom:38px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .scroll-cue{
+    position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+    z-index:2;
+    width:1px;height:60px;
+    background:linear-gradient(var(--ink-mute), transparent);
+  }
+
+  section{padding:120px 0;position:relative;}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin:0 auto;
+  }
+  .divider .hexdot{width:7px;height:7px;background:var(--green);clip-path:polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);}
+  .divider .rule{height:1px;width:64px;background:var(--line);}
+
+  /* ABOUT */
+  .about{background:var(--bg);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  .about h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:24px;}
+  .about p{color:var(--ink-soft);font-size:16px;margin-bottom:18px;max-width:460px;}
+  .about-figure{position:relative;}
+  .about-figure img{border-radius:2px;filter:saturate(1.05) contrast(1.03);}
+  .about-figure::before{
+    content:"";position:absolute;top:-18px;right:-18px;width:100%;height:100%;
+    border:1px solid var(--green-dim);z-index:-1;border-radius:2px;
+  }
+  .stat-row{display:flex;gap:44px;margin-top:36px;}
+  .stat b{display:block;font-family:'Anton',sans-serif;font-size:34px;color:var(--green);}
+  .stat span{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-mute);}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;}.about-figure{order:-1;}}
+
+  /* SPACE / GALLERY */
+  .space{padding:0;position:relative;}
+  .space-img{
+    position:relative;height:78vh;min-height:520px;
+    background:url('images/gym-floor.png') center 62%/cover no-repeat;
+  }
+  .space-scrim{position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,11,9,0.15), rgba(10,11,9,0.9));}
+  .space-caption{position:absolute;bottom:60px;left:0;right:0;text-align:center;z-index:2;}
+  .space-caption h2{font-size:clamp(30px,6vw,64px);color:var(--ink);}
+  .space-caption p{color:var(--ink-soft);margin-top:10px;font-size:14px;letter-spacing:0.05em;text-transform:uppercase;}
+
+  /* PROGRAMS */
+  .programs{background:var(--panel);}
+  .sec-head{text-align:center;max-width:600px;margin:0 auto 64px;}
+  .sec-head h2{font-size:clamp(32px,4.4vw,50px);}
+  .prog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .prog-card{background:var(--panel);padding:38px 28px;transition:background .3s ease;}
+  .prog-card:hover{background:var(--panel-2);}
+  .hex{
+    width:52px;height:52px;
+    background:var(--green-dim);
+    clip-path:polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:24px;
+    transition:background .3s ease;
+  }
+  .prog-card:hover .hex{background:var(--green);}
+  .hex span{font-family:'Anton',sans-serif;color:var(--ink);font-size:16px;}
+  .prog-card:hover .hex span{color:#08170a;}
+  .prog-card h3{font-size:19px;margin-bottom:12px;}
+  .prog-card p{color:var(--ink-mute);font-size:14px;}
+  @media (max-width:860px){.prog-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.prog-grid{grid-template-columns:1fr;}}
+
+  /* MEMBERSHIP */
+  .membership{background:var(--bg);}
+  .mem-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:920px;margin:0 auto;}
+  .mem-card{
+    border:1px solid var(--line);
+    padding:46px 38px;
+    position:relative;
+    background:var(--panel);
+  }
+  .mem-card.featured{border-color:var(--green);background:var(--panel-2);}
+  .mem-tag{
+    position:absolute;top:-13px;left:38px;
+    background:var(--green);color:#08170a;
+    font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
+    padding:6px 12px;
+  }
+  .mem-card h3{font-family:'Anton',sans-serif;font-size:30px;margin-bottom:8px;}
+  .mem-card .mem-note{color:var(--ink-mute);font-size:13px;margin-bottom:28px;letter-spacing:0.02em;}
+  .mem-list{list-style:none;margin-bottom:34px;}
+  .mem-list li{
+    display:flex;align-items:flex-start;gap:12px;
+    font-size:14.5px;color:var(--ink-soft);
+    padding:10px 0;border-bottom:1px solid var(--line);
+  }
+  .mem-list li::before{
+    content:"";flex:none;margin-top:6px;
+    width:8px;height:8px;background:var(--green);
+    clip-path:polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  }
+  .mem-card .btn{width:100%;justify-content:center;}
+  @media (max-width:760px){.mem-grid{grid-template-columns:1fr;}}
+
+  /* COACHES */
+  .coach{background:var(--panel);}
+  .coach-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:70px;align-items:center;}
+  .coach-figure{position:relative;overflow:hidden;border-radius:2px;}
+  .coach-figure img{filter:grayscale(0.35) contrast(1.08);}
+  .coach h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:22px;}
+  .coach p{color:var(--ink-soft);font-size:16px;max-width:480px;margin-bottom:16px;}
+  @media (max-width:860px){.coach-grid{grid-template-columns:1fr;}.coach-figure{order:-1;max-width:340px;}}
+
+  /* TESTIMONIALS */
+  .testi{background:var(--bg);}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .testi-card{
+    background:var(--panel);border:1px solid var(--line);
+    padding:32px 28px;
+  }
+  .stars{color:var(--green);font-size:14px;letter-spacing:2px;margin-bottom:18px;}
+  .testi-card p{color:var(--ink-soft);font-size:14.5px;margin-bottom:22px;}
+  .testi-name{font-size:13px;font-weight:800;letter-spacing:0.04em;color:var(--ink);}
+  .testi-role{font-size:12px;color:var(--ink-mute);margin-top:2px;}
+  @media (max-width:860px){.testi-grid{grid-template-columns:1fr;}}
+
+  /* CONTACT */
+  .contact{background:var(--panel);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  .contact h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:24px;}
+  .info-row{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);}
+  .info-row:first-of-type{border-top:1px solid var(--line);}
+  .info-label{width:120px;flex:none;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-mute);}
+  .info-val{color:var(--ink-soft);font-size:15px;}
+  .info-val a:hover{color:var(--green);}
+  .social-row{display:flex;gap:14px;margin-top:30px;}
+  .social-pill{
+    border:1px solid var(--line);padding:11px 22px;font-size:13px;font-weight:700;
+    letter-spacing:0.04em;transition:border-color .2s, color .2s;
+  }
+  .social-pill:hover{border-color:var(--green);color:var(--green);}
+  .contact-figure{position:relative;}
+  .contact-figure img{border-radius:2px;}
+
+  footer{background:var(--bg);border-top:1px solid var(--line);padding:40px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  footer .logo{font-size:18px;}
+  footer p{color:var(--ink-mute);font-size:12.5px;}
+
+  @media (max-width:600px){
+    section{padding:80px 0;}
+    .wrap{padding:0 22px;}
+    .hero-content{padding-bottom:64px;}
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="wrap">
+    <div class="logo-mark">
+      <img src="images/logo-wall.png" alt="Fhive Fitness">
+      <div class="logo">FHIVE<span>.</span>FITNESS</div>
+    </div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#membership">Membership</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="https://www.instagram.com/fhivefitness/" target="_blank" class="btn btn-solid navcta">Join The Hive</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-scrim"></div>
+  <div class="wrap hero-content">
+    <div class="eyebrow">Trimurti Nagar, Nagpur</div>
+    <h1>Train where<br>strength becomes<br><em>a habit.</em></h1>
+    <p class="hero-sub">Fhive Fitness — The Fitness Hive. A premium strength and conditioning space built for people who show up, push hard, and get coached properly every time.</p>
+    <div class="hero-actions">
+      <a href="https://www.instagram.com/fhivefitness/" target="_blank" class="btn btn-solid">Join the hive</a>
+      <a href="#programs" class="btn btn-ghost">Explore programs</a>
+    </div>
+  </div>
+  <div class="scroll-cue"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="eyebrow">About Fhive</div>
+      <h2>Built on the right environment, and the right people.</h2>
+      <p>Most people don't quit training because of a bad plan. They quit because the space doesn't feel right and nobody's watching their form. Fhive was built to fix both.</p>
+      <p>Every session here is backed by trainers who correct your technique in real time, a floor that's kept clean and fully stocked, and a community that makes two weeks in feel like two years in.</p>
+      <div class="stat-row">
+        <div class="stat"><b>5.0</b><span>Average rating</span></div>
+        <div class="stat"><b>1:1</b><span>Form coaching</span></div>
+        <div class="stat"><b>Free</b><span>Diet guidance</span></div>
+      </div>
+    </div>
+    <div class="about-figure reveal">
+      <img src="images/entrance-wall.png" alt="Fhive Fitness entrance">
+    </div>
+  </div>
+</section>
+
+<section class="space">
+  <div class="space-img">
+    <div class="space-scrim"></div>
+    <div class="space-caption reveal">
+      <h2>A floor built for strength</h2>
+      <p>Full racks · free weights · functional zone · recovery corner</p>
+    </div>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="justify-content:center;">What we train</div>
+      <h2>Programs built around your goal</h2>
+    </div>
+    <div class="prog-grid reveal">
+      <div class="prog-card">
+        <div class="hex"><span>01</span></div>
+        <h3>Strength training</h3>
+        <p>Structured lifting programs to build raw strength, with load and form tracked every session.</p>
+      </div>
+      <div class="prog-card">
+        <div class="hex"><span>02</span></div>
+        <h3>HIIT &amp; conditioning</h3>
+        <p>High-output circuits that build endurance, burn fat, and keep every session different.</p>
+      </div>
+      <div class="prog-card">
+        <div class="hex"><span>03</span></div>
+        <h3>Personal coaching</h3>
+        <p>One-on-one attention for beginners and lifters who want a plan built around them specifically.</p>
+      </div>
+      <div class="prog-card">
+        <div class="hex"><span>04</span></div>
+        <h3>Nutrition guidance</h3>
+        <p>A free diet and workout plan mapped to your goal, reviewed and adjusted as you progress.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="membership" id="membership">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="justify-content:center;">Membership</div>
+      <h2>Pick your access level</h2>
+      <p style="color:var(--ink-soft);margin-top:14px;">Plans are tailored per member — message us on Instagram and we'll set up what fits you best.</p>
+    </div>
+    <div class="mem-grid reveal">
+      <div class="mem-card">
+        <h3>Essential</h3>
+        <p class="mem-note">Full gym access, done right</p>
+        <ul class="mem-list">
+          <li>Unlimited access to the full training floor</li>
+          <li>Group class access</li>
+          <li>Guided orientation on joining</li>
+          <li>Community support &amp; motivation</li>
+        </ul>
+        <a href="https://www.instagram.com/fhivefitness/" target="_blank" class="btn btn-ghost">Message us on Instagram</a>
+      </div>
+      <div class="mem-card featured">
+        <div class="mem-tag">Most preferred</div>
+        <h3>Premium</h3>
+        <p class="mem-note">Full access plus personal coaching</p>
+        <ul class="mem-list">
+          <li>Everything in Essential</li>
+          <li>Dedicated one-on-one coaching</li>
+          <li>Personalised diet &amp; workout plan</li>
+          <li>Priority training hours</li>
+        </ul>
+        <a href="https://www.instagram.com/fhivefitness/" target="_blank" class="btn btn-solid">Message us on Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="coach">
+  <div class="wrap coach-grid">
+    <div class="coach-figure reveal">
+      <img src="images/trainer-flex.png" alt="Fhive Fitness trainer">
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Coaching</div>
+      <h2>Trainers who correct, not just count reps</h2>
+      <p>Form breaks down before motivation does. Our coaches are on the floor with you — fixing posture, adjusting load, and making sure every rep actually earns its place.</p>
+      <p>Whether you've never touched a gym before or you've trained for years, you're coached at your level, not a generic one.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testi" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="justify-content:center;">Reviews</div>
+      <h2>What the hive is saying</h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Never been to a gym before this. Within two weeks I already felt comfortable and motivated — the environment and the trainers made the difference."</p>
+        <div class="testi-name">Muktanjali K.</div>
+        <div class="testi-role">Member</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Great equipment, and the trainers genuinely help correct your form. Flexible plans, plus a free diet and workout plan included."</p>
+        <div class="testi-name">Vansh P.</div>
+        <div class="testi-role">Member</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Clean, well-maintained, and fully equipped. The trainers guide you properly based on your goals. Overall atmosphere is genuinely motivating."</p>
+        <div class="testi-name">Anuja D.</div>
+        <div class="testi-role">Member</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Visit us</div>
+      <h2>Come see the hive</h2>
+      <div class="info-row">
+        <div class="info-label">Address</div>
+        <div class="info-val">Plot no. 04, 2nd Floor, Shree Radhe Govind, Mankapur Ring Rd, Ward No. 3, Trimurti Nagar, Nagpur, Maharashtra 440022</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Phone</div>
+        <div class="info-val"><a href="tel:+919145733453">091457 33453</a></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Hours</div>
+        <div class="info-val">Open daily — message us for current timings</div>
+      </div>
+      <div class="social-row">
+        <a href="https://www.instagram.com/fhivefitness/" target="_blank" class="social-pill">Instagram</a>
+        <a href="https://www.facebook.com/FhiveFitness/" target="_blank" class="social-pill">Facebook</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Fhive+Fitness+Trimurti+Nagar+Nagpur" target="_blank" class="social-pill">Get directions</a>
+      </div>
+    </div>
+    <div class="contact-figure reveal">
+      <img src="images/storefront-night.png" alt="Fhive Fitness storefront, Trimurti Nagar">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo-mark">
+      <img src="images/logo-wall.png" alt="Fhive Fitness">
+      <div class="logo">FHIVE<span>.</span>FITNESS</div>
+    </div>
+    <p>&copy; 2026 Fhive Fitness — The Fitness Hive, Nagpur. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
